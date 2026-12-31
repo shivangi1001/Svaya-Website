@@ -322,12 +322,11 @@ input[type=range]::-moz-range-thumb{
 .output-cta:hover{border-color:#0d0d0d}
 
 /* ── CURRENCY PICKER ── */
-.output-curr-row{
-  display:flex;align-items:center;justify-content:space-between;
-  margin-bottom:20px;padding-bottom:16px;
-  border-bottom:1px solid #f0f0f0
+.curr-pick-row{
+  display:flex;align-items:center;gap:16px;
+  margin-bottom:28px;
 }
-.output-curr-label{font-size:11px;color:#aaa;letter-spacing:.05em;text-transform:uppercase;font-weight:500}
+.curr-pick-label{font-size:12px;color:#888;text-transform:uppercase;letter-spacing:.06em;font-weight:500}
 .curr-opts{display:flex;gap:4px}
 .curr-btn{
   font-size:11px;font-weight:400;
@@ -546,7 +545,16 @@ footer{
 
   <span class="sec-label">The economics</span>
   <h2 class="sec-title">What overproduction<br>costs your brand.</h2>
-  <p class="sec-sub">Every garment made before an order exists is a bet. Use sliders or type values directly. Set output currency in the results panel.</p>
+  <p class="sec-sub">Every garment made before an order exists is a bet. Use sliders or type values directly.</p>
+
+  <div class="curr-pick-row">
+    <span class="curr-pick-label">Currency</span>
+    <div class="curr-opts">
+      <button class="curr-btn active" data-curr="USD">USD $</button>
+      <button class="curr-btn" data-curr="EUR">EUR €</button>
+      <button class="curr-btn" data-curr="INR">INR ₹</button>
+    </div>
+  </div>
 
   <div class="eco-grid">
     <!-- Inputs -->
@@ -577,7 +585,7 @@ footer{
         <div class="calc-label-row">
           <span class="calc-label-text">Manufacturing cost per unit</span>
           <span style="display:flex;align-items:baseline;gap:1px">
-            <span class="inline-pre">$</span>
+            <span class="inline-pre curr-sym">$</span>
             <input type="number" class="inline-num" id="c-cost-num" min="1" max="10000" step="1" value="28">
           </span>
         </div>
@@ -588,7 +596,7 @@ footer{
         <div class="calc-label-row">
           <span class="calc-label-text">Average retail price</span>
           <span style="display:flex;align-items:baseline;gap:1px">
-            <span class="inline-pre">$</span>
+            <span class="inline-pre curr-sym">$</span>
             <input type="number" class="inline-num" id="c-price-num" min="1" max="100000" step="5" value="90">
           </span>
         </div>
@@ -606,20 +614,12 @@ footer{
         <input type="range" id="c-disc" min="10" max="80" step="5" value="55">
         <span class="calc-sublabel">Average discount applied to move unsold stock. Industry average is 40–60% off.</span>
       </div>
-      <p style="font-size:11px;color:#ccc;line-height:1.6;margin-top:8px">Input values in USD. Output converted at indicative rates (EUR ≈ 0.92, INR ≈ 84). Defaults are typical industry estimates — directional, not accounting-grade. Assumes 65% of unsold units are marked down, 35% written off.</p>
+      <p style="font-size:11px;color:#ccc;line-height:1.6;margin-top:8px">Switch currency above to enter and view all amounts in USD, EUR, or INR. Rates are indicative (EUR ≈ 0.92, INR ≈ 84). Defaults are directional industry estimates, not accounting-grade. Assumes 65% of unsold units are marked down, 35% written off.</p>
     </div>
 
     <!-- Output -->
     <div class="calc-output">
       <div class="output-panel">
-        <div class="output-curr-row">
-          <span class="output-curr-label">Output currency</span>
-          <div class="curr-opts">
-            <button class="curr-btn active" data-curr="USD">USD</button>
-            <button class="curr-btn" data-curr="EUR">EUR</button>
-            <button class="curr-btn" data-curr="INR">INR</button>
-          </div>
-        </div>
         <span class="output-title">Annual waste — your brand</span>
         <div class="output-main">
           <div class="output-figure" id="o-total">$0</div>
@@ -801,9 +801,17 @@ var CURRENCIES = {
 };
 var activeCurr = 'USD';
 
-function fmt(n) {
+// Monetary inputs: slider range is always in USD base.
+// Displayed values are in activeCurr. When reading them for calc, divide by rate.
+var MONEY_FIELDS = { 'c-cost': true, 'c-price': true };
+
+function currSym()  { return CURRENCIES[activeCurr].sym;  }
+function currRate() { return CURRENCIES[activeCurr].rate; }
+
+// Format a USD value for display in activeCurr
+function fmt(usdVal) {
   var c = CURRENCIES[activeCurr];
-  var v = n * c.rate;
+  var v = usdVal * c.rate;
   if (activeCurr === 'INR') {
     if (v >= 1e7) return c.sym + (v / 1e7).toFixed(1) + ' Cr';
     if (v >= 1e5) return c.sym + (v / 1e5).toFixed(1) + ' L';
@@ -820,11 +828,19 @@ function fmtU(n) {
   return n + ' units';
 }
 
+// Round a display value nicely per currency
+function roundDisplay(v) {
+  if (activeCurr === 'INR') return Math.round(v);
+  return parseFloat(v.toFixed(2));
+}
+
 function calcWaste() {
   var units   = parseFloat(document.getElementById('c-units-num').value)  || 0;
   var stPct   = parseFloat(document.getElementById('c-st-num').value)     || 0;
-  var cost    = parseFloat(document.getElementById('c-cost-num').value)   || 0;
-  var price   = parseFloat(document.getElementById('c-price-num').value)  || 0;
+  // monetary inputs are displayed in activeCurr — convert back to USD for calculation
+  var rate    = currRate();
+  var cost    = (parseFloat(document.getElementById('c-cost-num').value)  || 0) / rate;
+  var price   = (parseFloat(document.getElementById('c-price-num').value) || 0) / rate;
   var discPct = parseFloat(document.getElementById('c-disc-num').value)   || 0;
 
   var st   = Math.min(stPct, 100) / 100;
@@ -851,37 +867,67 @@ function calcWaste() {
 
 // Sync sliders ↔ number inputs (bidirectional)
 var sliderPairs = [
-  { s: 'c-units', n: 'c-units-num' },
-  { s: 'c-st',    n: 'c-st-num'    },
-  { s: 'c-cost',  n: 'c-cost-num'  },
-  { s: 'c-price', n: 'c-price-num' },
-  { s: 'c-disc',  n: 'c-disc-num'  }
+  { s: 'c-units', n: 'c-units-num', money: false },
+  { s: 'c-st',    n: 'c-st-num',    money: false },
+  { s: 'c-cost',  n: 'c-cost-num',  money: true  },
+  { s: 'c-price', n: 'c-price-num', money: true  },
+  { s: 'c-disc',  n: 'c-disc-num',  money: false }
 ];
 sliderPairs.forEach(function(p) {
   var slider = document.getElementById(p.s);
   var num    = document.getElementById(p.n);
   if (!slider || !num) return;
 
-  // Slider → number input
-  slider.addEventListener('input', function() {
-    num.value = this.value;
-    calcWaste();
-  });
-
-  // Number input → slider (clamp slider to its range; number input accepts wider range)
-  num.addEventListener('input', function() {
-    var v = parseFloat(this.value) || 0;
-    slider.value = Math.min(parseFloat(slider.max), Math.max(parseFloat(slider.min), v));
-    calcWaste();
-  });
+  if (p.money) {
+    // Slider value is always USD base. Display in activeCurr.
+    slider.addEventListener('input', function() {
+      num.value = roundDisplay(parseFloat(this.value) * currRate());
+      calcWaste();
+    });
+    num.addEventListener('input', function() {
+      // Convert display value → USD → clamp to slider range
+      var usdVal = (parseFloat(this.value) || 0) / currRate();
+      slider.value = Math.min(parseFloat(slider.max), Math.max(parseFloat(slider.min), usdVal));
+      calcWaste();
+    });
+  } else {
+    // Non-monetary: slider value = displayed value
+    slider.addEventListener('input', function() {
+      num.value = this.value;
+      calcWaste();
+    });
+    num.addEventListener('input', function() {
+      var v = parseFloat(this.value) || 0;
+      slider.value = Math.min(parseFloat(slider.max), Math.max(parseFloat(slider.min), v));
+      calcWaste();
+    });
+  }
 });
 
-// Currency picker
+// Currency picker — affects ALL inputs and outputs
 document.querySelectorAll('.curr-btn').forEach(function(btn) {
   btn.addEventListener('click', function() {
+    // 1. Read current USD base values for monetary fields (displayed in old currency)
+    var oldRate  = currRate();
+    var costUsd  = (parseFloat(document.getElementById('c-cost-num').value)  || 0) / oldRate;
+    var priceUsd = (parseFloat(document.getElementById('c-price-num').value) || 0) / oldRate;
+
+    // 2. Switch active currency
     document.querySelectorAll('.curr-btn').forEach(function(b) { b.classList.remove('active'); });
     this.classList.add('active');
     activeCurr = this.dataset.curr;
+
+    // 3. Update monetary inputs to display in new currency
+    var newRate = currRate();
+    document.getElementById('c-cost-num').value  = roundDisplay(costUsd  * newRate);
+    document.getElementById('c-price-num').value = roundDisplay(priceUsd * newRate);
+
+    // 4. Update currency symbols on input labels
+    document.querySelectorAll('.curr-sym').forEach(function(el) {
+      el.textContent = currSym();
+    });
+
+    // 5. Recalculate (reads new displayed values, divides by new rate)
     calcWaste();
   });
 });
