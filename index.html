@@ -10,108 +10,99 @@
 html{font-size:16px}
 body{
   font-family:'Inter',system-ui,sans-serif;
-  background:#fff;color:#0d0d0d;
-  -webkit-font-smoothing:antialiased;
-  min-height:100vh
+  background:#ffffff;
+  color:#0d0d0d;
+  -webkit-font-smoothing:antialiased
 }
 
-/* ── NAV ── */
 nav{
   position:fixed;top:0;left:0;right:0;
-  display:grid;grid-template-columns:1fr auto 1fr;
-  align-items:center;
-  padding:26px 48px;
-  z-index:100;background:#fff;
-  border-bottom:1px solid transparent;
-  transition:border-color .2s
+  display:flex;align-items:center;justify-content:space-between;
+  padding:28px 48px;
+  z-index:100
 }
-nav.scrolled{border-color:#f0f0f0}
-.logo{display:flex;align-items:center;text-decoration:none;line-height:0;justify-self:start}
-.nav-tabs{
-  display:flex;align-items:center;gap:0;
-  background:#f5f5f5;border-radius:999px;
-  padding:4px;
-}
-.nav-tab{
-  font-size:12px;font-weight:400;
-  color:#999;text-decoration:none;
-  padding:6px 18px;border-radius:999px;
-  letter-spacing:.03em;cursor:pointer;
-  transition:color .15s,background .15s;
-  white-space:nowrap
-}
-.nav-tab:hover{color:#0d0d0d}
-.nav-tab.active{
-  background:#fff;color:#0d0d0d;
-  box-shadow:0 1px 3px rgba(0,0,0,.08)
-}
-.nav-right{display:flex;justify-content:flex-end;align-items:center}
+.logo{display:flex;align-items:center;text-decoration:none;line-height:0}
 .nav-link{
   font-size:12px;font-weight:400;
   color:#999;text-decoration:none;letter-spacing:.04em
 }
 .nav-link:hover{color:#0d0d0d}
 
-/* ── TAB PANELS ── */
-.tab-panel{display:none}
-.tab-panel.active{display:block}
-
-/* ── SHARED TYPOGRAPHY ── */
-.sec-label{
-  display:block;font-size:11px;font-weight:500;
-  letter-spacing:.1em;text-transform:uppercase;
-  color:#ccc;margin-bottom:12px
-}
-.sec-title{
-  font-size:clamp(32px,4.5vw,52px);
-  font-weight:300;letter-spacing:-.025em;
-  line-height:1.08;margin-bottom:16px
-}
-.sec-sub{
-  font-size:16px;font-weight:300;
-  color:#888;line-height:1.65;max-width:520px
-}
-
-/* ════════════════════════
-   HOME TAB
-════════════════════════ */
+/* HERO */
 .hero{
   min-height:100vh;
-  display:flex;flex-direction:column;
-  justify-content:flex-end;
+  display:flex;flex-direction:column;justify-content:flex-end;
   padding:0 48px 96px;
 }
 .hero-h1{
   font-size:clamp(56px,9vw,112px);
-  font-weight:300;line-height:1.04;
-  letter-spacing:-.03em;margin-bottom:40px;
+  font-weight:300;
+  line-height:1.04;
+  letter-spacing:-0.03em;
+  margin-bottom:40px;
   max-width:800px
 }
 .hero-sub{
-  font-size:17px;font-weight:300;
-  line-height:1.7;color:#888;max-width:460px
+  font-size:17px;
+  font-weight:300;
+  line-height:1.7;
+  color:#888;
+  max-width:460px
 }
-.body-sec{
-  padding:96px 48px;border-top:1px solid #ebebeb
+
+/* BODY */
+.body{
+  padding:96px 48px;
+  border-top:1px solid #ebebeb
 }
 .body-text{
-  font-size:18px;font-weight:300;
-  line-height:1.75;color:#3a3a3a;max-width:580px
+  font-size:18px;
+  font-weight:300;
+  line-height:1.75;
+  color:#3a3a3a;
+  max-width:580px
 }
 .body-text p+p{margin-top:28px}
 
+/* FOOTER */
+footer{
+  padding:36px 48px;
+  border-top:1px solid #ebebeb;
+  display:flex;align-items:center;justify-content:space-between
+}
+.foot-left{display:flex;align-items:center;gap:14px}
+.foot-link{font-size:12px;color:#999;text-decoration:none}
+.foot-link:hover{color:#0d0d0d}
+.foot-copy{font-size:12px;color:#bbb}
+
+/* PROTO PLACEHOLDER */
+.proto{padding:0 48px 96px}
+.proto-frame{
+  width:100%;aspect-ratio:16/9;
+  border:1px solid #ebebeb;
+  display:flex;align-items:center;justify-content:center;
+  background:#fafafa;margin-bottom:20px
+}
+.proto-inner{text-align:center}
+.proto-tag{
+  font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  color:#ccc;margin-bottom:8px;display:block
+}
+.proto-line{font-size:13px;color:#ddd}
+.proto-caption{font-size:13px;color:#aaa;font-weight:300;line-height:1.65;max-width:560px}
+
+/* CTA BAND */
 .cta-band{
   padding:64px 48px;border-top:1px solid #ebebeb;
   display:grid;grid-template-columns:1fr 1fr;gap:48px
 }
 .cta-eyebrow{
-  display:block;font-size:11px;font-weight:500;
-  letter-spacing:.1em;text-transform:uppercase;
-  color:#ccc;margin-bottom:10px
+  display:block;font-size:11px;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:#ccc;margin-bottom:10px
 }
 .cta-desc{
-  display:block;font-size:16px;font-weight:300;
-  color:#3a3a3a;margin-bottom:16px;line-height:1.55
+  display:block;font-size:16px;font-weight:300;color:#3a3a3a;
+  margin-bottom:16px;line-height:1.55
 }
 .cta-link{
   font-size:13px;color:#0d0d0d;text-decoration:none;
@@ -119,493 +110,96 @@ nav.scrolled{border-color:#f0f0f0}
 }
 .cta-link:hover{border-color:#0d0d0d}
 
-.founders{padding:48px 48px 56px;border-top:1px solid #ebebeb}
+/* FOUNDERS */
+.founders{
+  padding:48px 48px 56px;border-top:1px solid #ebebeb
+}
 .founder-row{
   display:flex;align-items:flex-start;
   justify-content:space-between;gap:24px;flex-wrap:wrap
 }
-.founder-name{display:block;font-size:15px;font-weight:400;color:#0d0d0d;margin-bottom:3px}
-.founder-role{display:block;font-size:12px;color:#aaa;letter-spacing:.03em;margin-bottom:10px}
-.founder-bio{display:block;font-size:13px;font-weight:300;color:#888;line-height:1.65;max-width:400px}
+.founder-name{
+  display:block;font-size:15px;font-weight:400;
+  color:#0d0d0d;margin-bottom:3px
+}
+.founder-role{
+  display:block;font-size:12px;color:#aaa;
+  letter-spacing:.03em;margin-bottom:10px
+}
+.founder-bio{
+  display:block;font-size:13px;font-weight:300;
+  color:#888;line-height:1.65;max-width:400px
+}
 .founder-li{
   font-size:12px;color:#aaa;text-decoration:none;
   letter-spacing:.02em;white-space:nowrap;margin-top:2px;display:inline-block
 }
 .founder-li:hover{color:#0d0d0d}
 
-/* ════════════════════════
-   PLANET TAB
-════════════════════════ */
-.planet-tab{padding:116px 48px 96px}
-
-.chart-wrap{margin-bottom:64px}
-.chart-title{
-  font-size:12px;font-weight:400;color:#aaa;
-  margin-bottom:20px;line-height:1.5;max-width:580px
-}
-.chart-bars-wrap{
-  display:flex;align-items:flex-end;gap:6px;
-  height:200px;padding-bottom:28px;
-  border-bottom:1px solid #ebebeb;position:relative
-}
-.chart-bar-col{
-  flex:1;display:flex;flex-direction:column;
-  align-items:center;justify-content:flex-end;
-  height:100%;position:relative
-}
-.chart-bar{
-  width:100%;background:#0d0d0d;
-  border-radius:1px 1px 0 0;
-  transform-origin:bottom;transform:scaleY(0);
-  transition:transform 0s;min-height:0
-}
-.chart-bar.projected{background:#ccc}
-.chart-bar.animated{transition:transform .7s cubic-bezier(.16,1,.3,1)}
-.chart-val{
-  font-size:9px;color:#666;
-  position:absolute;top:-16px;left:50%;
-  transform:translateX(-50%);white-space:nowrap;
-  opacity:0;transition:opacity .3s .5s
-}
-.chart-val.visible{opacity:1}
-.chart-bar.projected .chart-val{color:#aaa}
-.chart-bar-label{
-  font-size:9px;color:#aaa;
-  position:absolute;bottom:-22px;left:50%;
-  transform:translateX(-50%);white-space:nowrap
-}
-.chart-note{font-size:11px;color:#bbb;margin-top:12px;line-height:1.6;max-width:640px}
-
-.kpi-row{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:1px;background:#ebebeb;border:1px solid #ebebeb;
-  margin-bottom:64px
-}
-.kpi{background:#fff;padding:32px 24px}
-.kpi-top{display:flex;align-items:baseline;gap:3px;margin-bottom:8px}
-.kpi-num{
-  font-size:40px;font-weight:300;
-  letter-spacing:-.03em;line-height:1;
-  font-variant-numeric:tabular-nums
-}
-.kpi-unit{font-size:22px;font-weight:300;color:#888}
-.kpi-label{display:block;font-size:12px;font-weight:300;color:#888;line-height:1.5}
-
-.impact-cats{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:32px;margin-bottom:0
-}
-.impact-cat{padding-top:24px;border-top:2px solid #0d0d0d}
-.impact-cat-stat{
-  font-size:22px;font-weight:300;
-  letter-spacing:-.02em;color:#0d0d0d;
-  margin-bottom:4px;display:block
-}
-.impact-cat-title{
-  font-size:11px;font-weight:500;letter-spacing:.08em;
-  text-transform:uppercase;color:#aaa;
-  margin-bottom:12px;display:block
-}
-.impact-cat p{font-size:13px;font-weight:300;color:#666;line-height:1.65}
-
-.planet-coda{
-  background:#0d0d0d;
-  margin:64px -48px 56px;
-  padding:72px 48px
-}
-.planet-coda-text{
-  font-size:clamp(20px,2.8vw,30px);
-  font-weight:300;color:#fff;
-  line-height:1.5;max-width:680px;
-  letter-spacing:-.01em
-}
-.planet-em{color:#888;font-style:italic}
-
-.refs{padding-top:28px;border-top:1px solid #ebebeb}
-.refs-label{
-  font-size:11px;font-weight:500;letter-spacing:.1em;
-  text-transform:uppercase;color:#ccc;
-  display:block;margin-bottom:14px
-}
-.refs-list{
-  list-style:none;display:flex;flex-wrap:wrap;
-  gap:6px 20px;counter-reset:refcount
-}
-.refs-list li{
-  font-size:11px;font-weight:300;color:#bbb;
-  line-height:1.6;counter-increment:refcount
-}
-.refs-list li::before{content:counter(refcount)'. ';color:#ddd}
-.refs-list a{color:#bbb;text-decoration:none;border-bottom:1px solid #e8e8e8}
-.refs-list a:hover{color:#666;border-color:#aaa}
-
-/* ════════════════════════
-   IMPACT TAB
-════════════════════════ */
-.impact-tab{padding:116px 48px 96px;background:#fafafa;min-height:100vh}
-
-.eco-grid{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:64px;align-items:start;margin-top:56px
-}
-.calc-row{margin-bottom:28px}
-.calc-label-row{
-  display:flex;justify-content:space-between;
-  align-items:baseline;margin-bottom:10px
-}
-.calc-label-text{font-size:13px;font-weight:400;color:#3a3a3a}
-.calc-label-val{
-  font-size:14px;font-weight:400;color:#0d0d0d;
-  font-variant-numeric:tabular-nums;letter-spacing:-.01em
-}
-input[type=range]{
-  width:100%;height:1px;background:#d0d0d0;
-  outline:none;border:none;
-  -webkit-appearance:none;appearance:none;
-  cursor:pointer;margin:0;display:block
-}
-input[type=range]::-webkit-slider-thumb{
-  -webkit-appearance:none;
-  width:16px;height:16px;border-radius:50%;
-  background:#0d0d0d;cursor:pointer;
-  border:2px solid #fff;box-shadow:0 0 0 1px #d0d0d0
-}
-input[type=range]::-moz-range-thumb{
-  width:14px;height:14px;border-radius:50%;
-  background:#0d0d0d;cursor:pointer;border:none
-}
-.calc-sublabel{font-size:11px;color:#bbb;margin-top:6px;display:block;line-height:1.5}
-
-.calc-output{position:sticky;top:90px}
-.output-panel{background:#fff;border:1px solid #ebebeb;padding:32px}
-.output-title{
-  font-size:11px;font-weight:500;letter-spacing:.1em;
-  text-transform:uppercase;color:#aaa;
-  margin-bottom:20px;display:block
-}
-.output-main{
-  margin-bottom:28px;padding-bottom:28px;
-  border-bottom:1px solid #ebebeb
-}
-.output-figure{
-  font-size:52px;font-weight:300;
-  letter-spacing:-.03em;line-height:1;
-  color:#0d0d0d;margin-bottom:4px;
-  font-variant-numeric:tabular-nums
-}
-.output-main-label{font-size:13px;font-weight:300;color:#888}
-.output-breakdown{display:flex;flex-direction:column;gap:0;margin-bottom:24px}
-.output-line{
-  display:flex;justify-content:space-between;
-  align-items:baseline;padding:9px 0;
-  border-bottom:1px solid #f0f0f0
-}
-.output-line:last-child{border-bottom:none}
-.output-line-label{font-size:12px;font-weight:300;color:#666}
-.output-line-val{font-size:13px;font-weight:400;color:#0d0d0d;font-variant-numeric:tabular-nums}
-.output-line-val.red{color:#c53030}
-.output-mto-band{background:#f0f0f0;padding:20px;margin-bottom:20px}
-.output-mto-label{
-  font-size:10px;font-weight:500;letter-spacing:.08em;
-  text-transform:uppercase;color:#aaa;margin-bottom:6px;display:block
-}
-.output-mto-fig{
-  font-size:28px;font-weight:300;
-  letter-spacing:-.025em;color:#0d0d0d;
-  margin-bottom:2px;font-variant-numeric:tabular-nums
-}
-.output-mto-sub{font-size:11px;color:#888;font-weight:300}
-.output-cta{
-  font-size:13px;color:#0d0d0d;text-decoration:none;
-  border-bottom:1px solid #d0d0d0;padding-bottom:1px;display:inline-block
-}
-.output-cta:hover{border-color:#0d0d0d}
-
-/* ── SHARED FOOTER ── */
-footer{
-  padding:36px 48px;border-top:1px solid #ebebeb;
-  display:flex;align-items:center;justify-content:space-between;
-  background:#fff
-}
-.foot-left{display:flex;align-items:center;gap:14px}
-.foot-link{font-size:12px;color:#999;text-decoration:none}
-.foot-link:hover{color:#0d0d0d}
-.foot-copy{font-size:12px;color:#bbb}
-
-/* ── RESPONSIVE ── */
-@media(max-width:960px){
-  .kpi-row{grid-template-columns:repeat(2,1fr)}
-  .impact-cats{grid-template-columns:repeat(2,1fr)}
-  .eco-grid{grid-template-columns:1fr;gap:40px}
-  .calc-output{position:static}
-}
 @media(max-width:680px){
-  nav{padding:16px 20px}
-  .nav-tab{padding:5px 12px;font-size:11px}
+  nav{padding:24px}
   .hero{padding:0 24px 72px}
-  .body-sec,.founders{padding-left:24px;padding-right:24px}
+  .body{padding:64px 24px}
+  .proto{padding:0 24px 64px}
   .cta-band{padding:48px 24px;grid-template-columns:1fr;gap:32px}
+  .founders{padding:36px 24px 48px}
   footer{padding:28px 24px;flex-direction:column;align-items:flex-start;gap:16px}
-  .planet-tab,.impact-tab{padding-left:24px;padding-right:24px}
-  .planet-coda{margin-left:-24px;margin-right:-24px;padding:56px 24px}
-  .kpi-row{grid-template-columns:1fr 1fr}
-  .impact-cats{grid-template-columns:1fr 1fr;gap:20px}
-  .chart-val{display:none}
-}
-@media(max-width:420px){
-  .impact-cats{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 
-<!-- ══════════ NAV ══════════ -->
-<nav id="mainNav">
-  <a href="#" class="logo" onclick="switchTab('home',this);return false">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="172 172 1500 232" height="22" aria-label="Svabotix" style="display:block"><path d="M361.63 192.67 L360.98 192.04 L360.33 191.43 L359.67 190.83 L359.00 190.26 L358.32 189.71 L357.63 189.18 L356.93 188.67 L356.23 188.18 L355.52 187.71 L354.80 187.25 L354.07 186.82 L353.33 186.41 L352.58 186.02 L351.83 185.65 L351.07 185.30 L350.30 184.97 L349.52 184.66 L348.73 184.37 L347.94 184.09 L347.13 183.84 L346.32 183.61 L345.50 183.40 L344.67 183.21 L343.83 183.04 L342.99 182.89 L342.14 182.76 L341.27 182.65 L340.40 182.56 L339.53 182.49 L338.64 182.44 L337.74 182.41 L336.84 182.40 L239.16 182.40 L238.26 182.41 L237.36 182.44 L236.47 182.49 L235.60 182.56 L234.73 182.65 L233.86 182.76 L233.01 182.89 L232.17 183.04 L231.33 183.21 L230.50 183.40 L229.68 183.61 L228.87 183.84 L228.06 184.09 L227.27 184.37 L226.48 184.66 L225.70 184.97 L224.93 185.30 L224.17 185.65 L223.42 186.02 L222.67 186.41 L221.93 186.82 L221.20 187.25 L220.48 187.71 L219.77 188.18 L219.07 188.67 L218.37 189.18 L217.68 189.71 L217.00 190.26 L216.33 190.83 L215.67 191.43 L215.02 192.04 L214.37 192.67 L192.67 214.37 L192.04 215.02 L191.43 215.67 L190.83 216.33 L190.26 217.00 L189.71 217.68 L189.18 218.37 L188.67 219.07 L188.18 219.77 L187.71 220.48 L187.25 221.20 L186.82 221.93 L186.41 222.67 L186.02 223.42 L185.65 224.17 L185.30 224.93 L184.97 225.70 L184.66 226.48 L184.37 227.27 L184.09 228.06 L183.84 228.87 L183.61 229.68 L183.40 230.50 L183.21 231.33 L183.04 232.17 L182.89 233.01 L182.76 233.86 L182.65 234.73 L182.56 235.60 L182.49 236.47 L182.44 237.36 L182.41 238.26 L182.40 239.16 L182.40 333.26 L302.87 333.26 L315.15 320.98 L315.15 315.37 L302.87 303.09 L260.63 303.09 L230.67 273.13 L230.67 242.52 L260.63 212.56 L381.52 212.56 Z M214.37 383.33 L215.02 383.96 L215.67 384.57 L216.33 385.17 L217.00 385.74 L217.68 386.29 L218.37 386.82 L219.07 387.33 L219.77 387.82 L220.48 388.29 L221.20 388.75 L221.93 389.18 L222.67 389.59 L223.42 389.98 L224.17 390.35 L224.93 390.70 L225.70 391.03 L226.48 391.34 L227.27 391.63 L228.06 391.91 L228.87 392.16 L229.68 392.39 L230.50 392.60 L231.33 392.79 L232.17 392.96 L233.01 393.11 L233.86 393.24 L234.73 393.35 L235.60 393.44 L236.47 393.51 L237.36 393.56 L238.26 393.59 L239.16 393.60 L336.84 393.60 L337.74 393.59 L338.64 393.56 L339.53 393.51 L340.40 393.44 L341.27 393.35 L342.14 393.24 L342.99 393.11 L343.83 392.96 L344.67 392.79 L345.50 392.60 L346.32 392.39 L347.13 392.16 L347.94 391.91 L348.73 391.63 L349.52 391.34 L350.30 391.03 L351.07 390.70 L351.83 390.35 L352.58 389.98 L353.33 389.59 L354.07 389.18 L354.80 388.75 L355.52 388.29 L356.23 387.82 L356.93 387.33 L357.63 386.82 L358.32 386.29 L359.00 385.74 L359.67 385.17 L360.33 384.57 L360.98 383.96 L361.63 383.33 L383.33 361.63 L383.96 360.98 L384.57 360.33 L385.17 359.67 L385.74 359.00 L386.29 358.32 L386.82 357.63 L387.33 356.93 L387.82 356.23 L388.29 355.52 L388.75 354.80 L389.18 354.07 L389.59 353.33 L389.98 352.58 L390.35 351.83 L390.70 351.07 L391.03 350.30 L391.34 349.52 L391.63 348.73 L391.91 347.94 L392.16 347.13 L392.39 346.32 L392.60 345.50 L392.79 344.67 L392.96 343.83 L393.11 342.99 L393.24 342.14 L393.35 341.27 L393.44 340.40 L393.51 339.53 L393.56 338.64 L393.59 337.74 L393.60 336.84 L393.60 242.74 L273.13 242.74 L260.85 255.02 L260.85 260.63 L273.13 272.91 L315.37 272.91 L345.33 302.87 L345.33 333.48 L315.37 363.44 L194.48 363.44 Z" fill="#0d0d0d"/><path d="M527.2 317.8V313.4Q527.2 312.4 527.9000000000001 311.7Q528.6 311.0 529.6 311.0H552.4Q553.4 311.0 554.0999999999999 311.7Q554.8 312.4 554.8 313.4V316.4Q554.8 324.4 562.2 329.9Q569.6 335.4 582.2 335.4Q592.8 335.4 598.0 330.9Q603.2 326.4 603.2 319.8Q603.2 315.0 600.0 311.7Q596.8 308.4 591.3 305.9Q585.8 303.4 573.8 299.0Q560.4 294.4 551.0999999999999 289.6Q541.8 284.8 535.5 276.5Q529.2 268.2 529.2 256.0Q529.2 244.0 535.4000000000001 235.0Q541.6 226.0 552.6 221.2Q563.6 216.4 578.0 216.4Q593.2 216.4 605.1 221.8Q617.0 227.2 623.7 236.89999999999998Q630.4 246.6 630.4 259.4V262.4Q630.4 263.4 629.7 264.1Q629.0 264.8 628.0 264.8H605.0Q604.0 264.8 603.3 264.1Q602.6 263.4 602.6 262.4V260.8Q602.6 252.39999999999998 595.7 246.5Q588.8 240.6 576.8 240.6Q567.4 240.6 562.0999999999999 244.6Q556.8 248.6 556.8 255.6Q556.8 260.6 559.9 264.0Q563.0 267.4 569.1 270.1Q575.2 272.8 588.0 277.4Q602.2 282.6 610.3 286.6Q618.4 290.6 624.9 298.5Q631.4 306.4 631.4 319.0Q631.4 337.8 617.5999999999999 348.70000000000005Q603.8 359.6 580.2 359.6Q564.2 359.6 552.2 354.5Q540.2 349.4 533.7 339.9Q527.2 330.4 527.2 317.8ZM717.8 356.0 676.6 220.79999999999998 676.4 220.0Q676.4 218.0 678.6 218.0H703.8Q706.0 218.0 706.6 220.0L733.2 317.6Q733.4 318.2 733.8 318.2Q734.2 318.2 734.4 317.6L760.6 220.0Q761.2 218.0 763.4 218.0H788.0Q789.2 218.0 789.8 218.8Q790.4 219.6 790.0 220.79999999999998L748.2 356.0Q747.6 358.0 745.6 358.0H720.4Q718.4 358.0 717.8 356.0ZM926.0 356.0 920.0 336.4Q919.6 335.6 919.0 335.6H869.8Q869.1999999999999 335.6 868.8 336.4L863.0 356.0Q862.4 358.0 860.4 358.0H835.0Q833.8 358.0 833.2 357.3Q832.6 356.6 833.0 355.2L876.1999999999999 220.0Q876.8 218.0 878.8 218.0H910.2Q912.2 218.0 912.8 220.0L956.0 355.2Q956.2 355.6 956.2 356.2Q956.2 358.0 954.0 358.0H928.6Q926.6 358.0 926.0 356.0ZM876.8 313.8H912.0Q913.2 313.8 912.8 312.6L894.8 253.2Q894.6 252.39999999999998 894.2 252.5Q893.8 252.6 893.6 253.2L876.0 312.6Q875.8 313.8 876.8 313.8ZM1088.8 286.2Q1107.8 296.0 1107.8 318.8Q1107.8 338.2 1094.6 348.1Q1081.4 358.0 1060.0 358.0H1008.2Q1007.2 358.0 1006.5 357.3Q1005.8000000000001 356.6 1005.8000000000001 355.6V220.4Q1005.8000000000001 219.4 1006.5 218.7Q1007.2 218.0 1008.2 218.0H1058.4Q1105.8 218.0 1105.8 256.4Q1105.8 276.4 1088.8 285.0Q1087.6 285.6 1088.8 286.2ZM1034.0 243.2V274.4Q1034.0 275.4 1035.0 275.4H1058.4Q1067.8 275.4 1073.0 271.0Q1078.2 266.6 1078.2 259.0Q1078.2 251.2 1073.0 246.7Q1067.8 242.2 1058.4 242.2H1035.0Q1034.0 242.2 1034.0 243.2ZM1079.6 316.0Q1079.6 307.8 1074.4 303.1Q1069.2 298.4 1059.8 298.4H1035.0Q1034.0 298.4 1034.0 299.4V332.6Q1034.0 333.6 1035.0 333.6H1060.0Q1069.2 333.6 1074.4 328.9Q1079.6 324.2 1079.6 316.0ZM1159.0 309.4V266.6Q1159.0 251.8 1165.6 240.4Q1172.1999999999998 229.0 1184.1 222.7Q1196.0 216.4 1211.6 216.4Q1227.3999999999999 216.4 1239.2999999999997 222.7Q1251.1999999999998 229.0 1257.7999999999997 240.4Q1264.3999999999999 251.8 1264.3999999999999 266.6V309.4Q1264.3999999999999 324.4 1257.7999999999997 336.0Q1251.1999999999998 347.6 1239.2999999999997 353.9Q1227.3999999999999 360.2 1211.6 360.2Q1196.0 360.2 1184.1 353.79999999999995Q1172.1999999999998 347.4 1165.6 335.9Q1159.0 324.4 1159.0 309.4ZM1236.1999999999998 310.4V266.4Q1236.1999999999998 254.8 1229.5 247.7Q1222.8 240.6 1211.6 240.6Q1200.6 240.6 1193.8999999999999 247.7Q1187.1999999999998 254.8 1187.1999999999998 266.4V310.4Q1187.1999999999998 322.0 1193.8999999999999 329.0Q1200.6 336.0 1211.6 336.0Q1222.6 336.0 1229.3999999999999 329.0Q1236.1999999999998 322.0 1236.1999999999998 310.4ZM1417.0 220.4V240.0Q1417.0 241.0 1416.3 241.7Q1415.6 242.39999999999998 1414.6 242.39999999999998H1378.8Q1377.8 242.39999999999998 1377.8 243.39999999999998V355.6Q1377.8 356.6 1377.1 357.3Q1376.3999999999999 358.0 1375.3999999999999 358.0H1352.0Q1351.0 358.0 1350.3 357.3Q1349.6 356.6 1349.6 355.6V243.39999999999998Q1349.6 242.39999999999998 1348.6 242.39999999999998H1313.8Q1312.8 242.39999999999998 1312.1 241.7Q1311.3999999999999 241.0 1311.3999999999999 240.0V220.4Q1311.3999999999999 219.4 1312.1 218.7Q1312.8 218.0 1313.8 218.0H1414.6Q1415.6 218.0 1416.3 218.7Q1417.0 219.4 1417.0 220.4ZM1467.0 355.6V220.4Q1467.0 219.4 1467.6999999999998 218.7Q1468.3999999999999 218.0 1469.3999999999999 218.0H1492.8Q1493.8 218.0 1494.5 218.7Q1495.2 219.4 1495.2 220.4V355.6Q1495.2 356.6 1494.5 357.3Q1493.8 358.0 1492.8 358.0H1469.3999999999999Q1468.3999999999999 358.0 1467.6999999999998 357.3Q1467.0 356.6 1467.0 355.6ZM1545.8 355.2 1584.6 288.6Q1584.9999999999998 288.0 1584.6 287.4L1545.8 220.79999999999998L1545.3999999999999 219.6Q1545.3999999999999 218.0 1547.6 218.0H1572.9999999999998Q1574.9999999999998 218.0 1575.9999999999998 219.6L1601.9999999999998 265.4Q1602.6 266.6 1603.1999999999998 265.4L1629.1999999999998 219.6Q1630.1999999999998 218.0 1632.1999999999998 218.0H1657.3999999999999Q1658.8 218.0 1659.3999999999999 218.8Q1659.9999999999998 219.6 1659.1999999999998 220.79999999999998L1620.3999999999999 287.4Q1620.1999999999998 288.0 1620.3999999999999 288.6L1659.1999999999998 355.2L1659.6 356.4Q1659.6 358.0 1657.3999999999999 358.0H1632.1999999999998Q1630.1999999999998 358.0 1629.1999999999998 356.4L1603.1999999999998 310.8Q1602.6 309.6 1601.9999999999998 310.8L1575.8 356.4Q1574.8 358.0 1572.8 358.0H1547.6Q1546.1999999999998 358.0 1545.6 357.2Q1544.9999999999998 356.4 1545.8 355.2Z" fill="#0d0d0d"/></svg>
-  </a>
-
-  <div class="nav-tabs">
-    <a class="nav-tab active" data-tab="home" onclick="switchTab('home',this);return false" href="#">Home</a>
-    <a class="nav-tab" data-tab="planet" onclick="switchTab('planet',this);return false" href="#">Planet</a>
-    <a class="nav-tab" data-tab="impact" onclick="switchTab('impact',this);return false" href="#">Impact</a>
-  </div>
-
-  <div class="nav-right">
-    <a href="mailto:hello@svabotix.com" class="nav-link">Contact</a>
-  </div>
+<nav>
+  <a href="#" class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="172 172 1500 232" height="22" aria-label="Svabotix" style="display:block"><path d="M361.63 192.67 L360.98 192.04 L360.33 191.43 L359.67 190.83 L359.00 190.26 L358.32 189.71 L357.63 189.18 L356.93 188.67 L356.23 188.18 L355.52 187.71 L354.80 187.25 L354.07 186.82 L353.33 186.41 L352.58 186.02 L351.83 185.65 L351.07 185.30 L350.30 184.97 L349.52 184.66 L348.73 184.37 L347.94 184.09 L347.13 183.84 L346.32 183.61 L345.50 183.40 L344.67 183.21 L343.83 183.04 L342.99 182.89 L342.14 182.76 L341.27 182.65 L340.40 182.56 L339.53 182.49 L338.64 182.44 L337.74 182.41 L336.84 182.40 L239.16 182.40 L238.26 182.41 L237.36 182.44 L236.47 182.49 L235.60 182.56 L234.73 182.65 L233.86 182.76 L233.01 182.89 L232.17 183.04 L231.33 183.21 L230.50 183.40 L229.68 183.61 L228.87 183.84 L228.06 184.09 L227.27 184.37 L226.48 184.66 L225.70 184.97 L224.93 185.30 L224.17 185.65 L223.42 186.02 L222.67 186.41 L221.93 186.82 L221.20 187.25 L220.48 187.71 L219.77 188.18 L219.07 188.67 L218.37 189.18 L217.68 189.71 L217.00 190.26 L216.33 190.83 L215.67 191.43 L215.02 192.04 L214.37 192.67 L192.67 214.37 L192.04 215.02 L191.43 215.67 L190.83 216.33 L190.26 217.00 L189.71 217.68 L189.18 218.37 L188.67 219.07 L188.18 219.77 L187.71 220.48 L187.25 221.20 L186.82 221.93 L186.41 222.67 L186.02 223.42 L185.65 224.17 L185.30 224.93 L184.97 225.70 L184.66 226.48 L184.37 227.27 L184.09 228.06 L183.84 228.87 L183.61 229.68 L183.40 230.50 L183.21 231.33 L183.04 232.17 L182.89 233.01 L182.76 233.86 L182.65 234.73 L182.56 235.60 L182.49 236.47 L182.44 237.36 L182.41 238.26 L182.40 239.16 L182.40 333.26 L302.87 333.26 L315.15 320.98 L315.15 315.37 L302.87 303.09 L260.63 303.09 L230.67 273.13 L230.67 242.52 L260.63 212.56 L381.52 212.56 Z M214.37 383.33 L215.02 383.96 L215.67 384.57 L216.33 385.17 L217.00 385.74 L217.68 386.29 L218.37 386.82 L219.07 387.33 L219.77 387.82 L220.48 388.29 L221.20 388.75 L221.93 389.18 L222.67 389.59 L223.42 389.98 L224.17 390.35 L224.93 390.70 L225.70 391.03 L226.48 391.34 L227.27 391.63 L228.06 391.91 L228.87 392.16 L229.68 392.39 L230.50 392.60 L231.33 392.79 L232.17 392.96 L233.01 393.11 L233.86 393.24 L234.73 393.35 L235.60 393.44 L236.47 393.51 L237.36 393.56 L238.26 393.59 L239.16 393.60 L336.84 393.60 L337.74 393.59 L338.64 393.56 L339.53 393.51 L340.40 393.44 L341.27 393.35 L342.14 393.24 L342.99 393.11 L343.83 392.96 L344.67 392.79 L345.50 392.60 L346.32 392.39 L347.13 392.16 L347.94 391.91 L348.73 391.63 L349.52 391.34 L350.30 391.03 L351.07 390.70 L351.83 390.35 L352.58 389.98 L353.33 389.59 L354.07 389.18 L354.80 388.75 L355.52 388.29 L356.23 387.82 L356.93 387.33 L357.63 386.82 L358.32 386.29 L359.00 385.74 L359.67 385.17 L360.33 384.57 L360.98 383.96 L361.63 383.33 L383.33 361.63 L383.96 360.98 L384.57 360.33 L385.17 359.67 L385.74 359.00 L386.29 358.32 L386.82 357.63 L387.33 356.93 L387.82 356.23 L388.29 355.52 L388.75 354.80 L389.18 354.07 L389.59 353.33 L389.98 352.58 L390.35 351.83 L390.70 351.07 L391.03 350.30 L391.34 349.52 L391.63 348.73 L391.91 347.94 L392.16 347.13 L392.39 346.32 L392.60 345.50 L392.79 344.67 L392.96 343.83 L393.11 342.99 L393.24 342.14 L393.35 341.27 L393.44 340.40 L393.51 339.53 L393.56 338.64 L393.59 337.74 L393.60 336.84 L393.60 242.74 L273.13 242.74 L260.85 255.02 L260.85 260.63 L273.13 272.91 L315.37 272.91 L345.33 302.87 L345.33 333.48 L315.37 363.44 L194.48 363.44 Z" fill="#0d0d0d"/><path d="M527.2 317.8V313.4Q527.2 312.4 527.9000000000001 311.7Q528.6 311.0 529.6 311.0H552.4Q553.4 311.0 554.0999999999999 311.7Q554.8 312.4 554.8 313.4V316.4Q554.8 324.4 562.2 329.9Q569.6 335.4 582.2 335.4Q592.8 335.4 598.0 330.9Q603.2 326.4 603.2 319.8Q603.2 315.0 600.0 311.7Q596.8 308.4 591.3 305.9Q585.8 303.4 573.8 299.0Q560.4 294.4 551.0999999999999 289.6Q541.8 284.8 535.5 276.5Q529.2 268.2 529.2 256.0Q529.2 244.0 535.4000000000001 235.0Q541.6 226.0 552.6 221.2Q563.6 216.4 578.0 216.4Q593.2 216.4 605.1 221.8Q617.0 227.2 623.7 236.89999999999998Q630.4 246.6 630.4 259.4V262.4Q630.4 263.4 629.7 264.1Q629.0 264.8 628.0 264.8H605.0Q604.0 264.8 603.3 264.1Q602.6 263.4 602.6 262.4V260.8Q602.6 252.39999999999998 595.7 246.5Q588.8 240.6 576.8 240.6Q567.4 240.6 562.0999999999999 244.6Q556.8 248.6 556.8 255.6Q556.8 260.6 559.9 264.0Q563.0 267.4 569.1 270.1Q575.2 272.8 588.0 277.4Q602.2 282.6 610.3 286.6Q618.4 290.6 624.9 298.5Q631.4 306.4 631.4 319.0Q631.4 337.8 617.5999999999999 348.70000000000005Q603.8 359.6 580.2 359.6Q564.2 359.6 552.2 354.5Q540.2 349.4 533.7 339.9Q527.2 330.4 527.2 317.8ZM717.8 356.0 676.6 220.79999999999998 676.4 220.0Q676.4 218.0 678.6 218.0H703.8Q706.0 218.0 706.6 220.0L733.2 317.6Q733.4 318.2 733.8 318.2Q734.2 318.2 734.4 317.6L760.6 220.0Q761.2 218.0 763.4 218.0H788.0Q789.2 218.0 789.8 218.8Q790.4 219.6 790.0 220.79999999999998L748.2 356.0Q747.6 358.0 745.6 358.0H720.4Q718.4 358.0 717.8 356.0ZM926.0 356.0 920.0 336.4Q919.6 335.6 919.0 335.6H869.8Q869.1999999999999 335.6 868.8 336.4L863.0 356.0Q862.4 358.0 860.4 358.0H835.0Q833.8 358.0 833.2 357.3Q832.6 356.6 833.0 355.2L876.1999999999999 220.0Q876.8 218.0 878.8 218.0H910.2Q912.2 218.0 912.8 220.0L956.0 355.2Q956.2 355.6 956.2 356.2Q956.2 358.0 954.0 358.0H928.6Q926.6 358.0 926.0 356.0ZM876.8 313.8H912.0Q913.2 313.8 912.8 312.6L894.8 253.2Q894.6 252.39999999999998 894.2 252.5Q893.8 252.6 893.6 253.2L876.0 312.6Q875.8 313.8 876.8 313.8ZM1088.8 286.2Q1107.8 296.0 1107.8 318.8Q1107.8 338.2 1094.6 348.1Q1081.4 358.0 1060.0 358.0H1008.2Q1007.2 358.0 1006.5 357.3Q1005.8000000000001 356.6 1005.8000000000001 355.6V220.4Q1005.8000000000001 219.4 1006.5 218.7Q1007.2 218.0 1008.2 218.0H1058.4Q1105.8 218.0 1105.8 256.4Q1105.8 276.4 1088.8 285.0Q1087.6 285.6 1088.8 286.2ZM1034.0 243.2V274.4Q1034.0 275.4 1035.0 275.4H1058.4Q1067.8 275.4 1073.0 271.0Q1078.2 266.6 1078.2 259.0Q1078.2 251.2 1073.0 246.7Q1067.8 242.2 1058.4 242.2H1035.0Q1034.0 242.2 1034.0 243.2ZM1079.6 316.0Q1079.6 307.8 1074.4 303.1Q1069.2 298.4 1059.8 298.4H1035.0Q1034.0 298.4 1034.0 299.4V332.6Q1034.0 333.6 1035.0 333.6H1060.0Q1069.2 333.6 1074.4 328.9Q1079.6 324.2 1079.6 316.0ZM1159.0 309.4V266.6Q1159.0 251.8 1165.6 240.4Q1172.1999999999998 229.0 1184.1 222.7Q1196.0 216.4 1211.6 216.4Q1227.3999999999999 216.4 1239.2999999999997 222.7Q1251.1999999999998 229.0 1257.7999999999997 240.4Q1264.3999999999999 251.8 1264.3999999999999 266.6V309.4Q1264.3999999999999 324.4 1257.7999999999997 336.0Q1251.1999999999998 347.6 1239.2999999999997 353.9Q1227.3999999999999 360.2 1211.6 360.2Q1196.0 360.2 1184.1 353.79999999999995Q1172.1999999999998 347.4 1165.6 335.9Q1159.0 324.4 1159.0 309.4ZM1236.1999999999998 310.4V266.4Q1236.1999999999998 254.8 1229.5 247.7Q1222.8 240.6 1211.6 240.6Q1200.6 240.6 1193.8999999999999 247.7Q1187.1999999999998 254.8 1187.1999999999998 266.4V310.4Q1187.1999999999998 322.0 1193.8999999999999 329.0Q1200.6 336.0 1211.6 336.0Q1222.6 336.0 1229.3999999999999 329.0Q1236.1999999999998 322.0 1236.1999999999998 310.4ZM1417.0 220.4V240.0Q1417.0 241.0 1416.3 241.7Q1415.6 242.39999999999998 1414.6 242.39999999999998H1378.8Q1377.8 242.39999999999998 1377.8 243.39999999999998V355.6Q1377.8 356.6 1377.1 357.3Q1376.3999999999999 358.0 1375.3999999999999 358.0H1352.0Q1351.0 358.0 1350.3 357.3Q1349.6 356.6 1349.6 355.6V243.39999999999998Q1349.6 242.39999999999998 1348.6 242.39999999999998H1313.8Q1312.8 242.39999999999998 1312.1 241.7Q1311.3999999999999 241.0 1311.3999999999999 240.0V220.4Q1311.3999999999999 219.4 1312.1 218.7Q1312.8 218.0 1313.8 218.0H1414.6Q1415.6 218.0 1416.3 218.7Q1417.0 219.4 1417.0 220.4ZM1467.0 355.6V220.4Q1467.0 219.4 1467.6999999999998 218.7Q1468.3999999999999 218.0 1469.3999999999999 218.0H1492.8Q1493.8 218.0 1494.5 218.7Q1495.2 219.4 1495.2 220.4V355.6Q1495.2 356.6 1494.5 357.3Q1493.8 358.0 1492.8 358.0H1469.3999999999999Q1468.3999999999999 358.0 1467.6999999999998 357.3Q1467.0 356.6 1467.0 355.6ZM1545.8 355.2 1584.6 288.6Q1584.9999999999998 288.0 1584.6 287.4L1545.8 220.79999999999998L1545.3999999999999 219.6Q1545.3999999999999 218.0 1547.6 218.0H1572.9999999999998Q1574.9999999999998 218.0 1575.9999999999998 219.6L1601.9999999999998 265.4Q1602.6 266.6 1603.1999999999998 265.4L1629.1999999999998 219.6Q1630.1999999999998 218.0 1632.1999999999998 218.0H1657.3999999999999Q1658.8 218.0 1659.3999999999999 218.8Q1659.9999999999998 219.6 1659.1999999999998 220.79999999999998L1620.3999999999999 287.4Q1620.1999999999998 288.0 1620.3999999999999 288.6L1659.1999999999998 355.2L1659.6 356.4Q1659.6 358.0 1657.3999999999999 358.0H1632.1999999999998Q1630.1999999999998 358.0 1629.1999999999998 356.4L1603.1999999999998 310.8Q1602.6 309.6 1601.9999999999998 310.8L1575.8 356.4Q1574.8 358.0 1572.8 358.0H1547.6Q1546.1999999999998 358.0 1545.6 357.2Q1544.9999999999998 356.4 1545.8 355.2Z" fill="#0d0d0d"/></svg></a>
+  <a href="mailto:hello@svabotix.com" class="nav-link">Contact</a>
 </nav>
 
-
-<!-- ══════════════════════════
-     HOME TAB
-══════════════════════════ -->
-<div id="tab-home" class="tab-panel active">
-
-  <div class="hero">
-    <h1 class="hero-h1">Scale without<br>the batch.</h1>
-    <p class="hero-sub">Building robots that sew, so every garment gets made only when someone asks for it, and as efficiently as in bulk.</p>
-  </div>
-
-  <div class="body-sec">
-    <div class="body-text">
-      <p>We are building robotic cells, perception systems and automation software that make one-off production economically viable at scale. Every product made to order, at the cost of mass production.</p>
-      <p>Apparel is where we start. It is one of the most labour-intensive, overproduced industries in the world, and one of the hardest to automate. Solve it here, and you can solve it anywhere.</p>
-    </div>
-  </div>
-
-  <div class="cta-band">
-    <div>
-      <span class="cta-eyebrow">Apparel brands &amp; manufacturers</span>
-      <span class="cta-desc">Interested in early pilot access? We want to hear from you.</span>
-      <a href="mailto:hello@svabotix.com?subject=Pilot%20inquiry" class="cta-link">hello@svabotix.com</a>
-    </div>
-    <div>
-      <span class="cta-eyebrow">Investors &amp; engineers</span>
-      <span class="cta-desc">If you build or back hard things, reach out.</span>
-      <a href="mailto:hello@svabotix.com?subject=Investor%20inquiry" class="cta-link">hello@svabotix.com</a>
-    </div>
-  </div>
-
-  <div class="founders">
-    <div class="founder-row">
-      <div>
-        <span class="founder-name">Shivangi Singh</span>
-        <span class="founder-role">Founder &amp; CEO</span>
-        <span class="founder-bio">Robotics engineer. 5 years building deep tech from scratch — hyperloop, drones. Now building the robots that sew.</span>
-      </div>
-      <a href="https://www.linkedin.com/in/shivangi-singh-7b7a2a200/" class="founder-li" target="_blank" rel="noopener">LinkedIn →</a>
-    </div>
-  </div>
-
-</div><!-- /tab-home -->
-
-
-<!-- ══════════════════════════
-     PLANET TAB
-══════════════════════════ -->
-<div id="tab-planet" class="tab-panel">
-<div class="planet-tab">
-
-  <span class="sec-label">The planet</span>
-  <h2 class="sec-title">The cost of always<br>making more.</h2>
-  <p class="sec-sub">The apparel industry produces 100 billion garments a year. Most shouldn't exist. Here is what a decade of overproduction has left behind.</p>
-
-  <!-- Animated bar chart -->
-  <div class="chart-wrap" style="margin-top:56px" id="chartWrap">
-    <div class="chart-title">Global fashion-related textile waste to landfill or incineration — million tonnes, 2015–2024<br><span style="color:#ccc">(2023–24 estimated based on established trend; grey bars)</span></div>
-    <div class="chart-bars-wrap" id="wasteChart"></div>
-    <p class="chart-note">Sources: Ellen MacArthur Foundation "A New Textiles Economy" (2017); Global Fashion Agenda Pulse Report (2017); Earth.org / UNEP (2023); Gitnux (2024). The 92M tonne figure for 2018 is widely cited. COVID-19 disruption visible in 2020 dip.</p>
-  </div>
-
-  <!-- KPI tiles -->
-  <div class="kpi-row" id="kpiRow">
-    <div class="kpi">
-      <div class="kpi-top"><span class="kpi-num" data-target="100">0</span><span class="kpi-unit">B</span></div>
-      <span class="kpi-label">garments produced globally per year</span>
-    </div>
-    <div class="kpi">
-      <div class="kpi-top"><span class="kpi-num" data-target="92">0</span><span class="kpi-unit">M</span></div>
-      <span class="kpi-label">tonnes of textile waste to landfill annually</span>
-    </div>
-    <div class="kpi">
-      <div class="kpi-top"><span class="kpi-num" data-target="10">0</span><span class="kpi-unit">%</span></div>
-      <span class="kpi-label">of global carbon emissions from fashion</span>
-    </div>
-    <div class="kpi">
-      <div class="kpi-top"><span class="kpi-num" data-target="2700">0</span><span class="kpi-unit">L</span></div>
-      <span class="kpi-label">of water to make one cotton t-shirt</span>
-    </div>
-  </div>
-
-  <!-- Impact categories -->
-  <div class="impact-cats">
-    <div class="impact-cat">
-      <span class="impact-cat-stat">+50%</span>
-      <span class="impact-cat-title">Climate</span>
-      <p>At current trajectory, fashion's carbon emissions will grow 50% by 2030. It already emits more than international aviation and maritime shipping combined, accounting for nearly 10% of global annual CO₂.</p>
-    </div>
-    <div class="impact-cat">
-      <span class="impact-cat-stat">93B m³</span>
-      <span class="impact-cat-title">Water</span>
-      <p>93 billion cubic metres of freshwater consumed by the industry each year. Textile dyeing is the second-largest source of water pollution worldwide — 20% of global wastewater comes from fabric treatment.</p>
-    </div>
-    <div class="impact-cat">
-      <span class="impact-cat-stat">500K t</span>
-      <span class="impact-cat-title">Ocean</span>
-      <p>Half a million tonnes of synthetic microfibres enter the ocean annually from laundry alone — equivalent to 50 billion plastic bottles. They accumulate in marine food chains and have been found in human blood.</p>
-    </div>
-    <div class="impact-cat">
-      <span class="impact-cat-stat">75M</span>
-      <span class="impact-cat-title">People</span>
-      <p>75 million garment workers worldwide, the majority earning poverty wages with little workplace protection. Overproduction pressures wages downward and shortens the life of each factory contract.</p>
-    </div>
-  </div>
-
-  <!-- Dark coda -->
-  <div class="planet-coda">
-    <p class="planet-coda-text">30% of clothes made are never worn. <em class="planet-em">Overproduction is the root of it.</em> You cannot recycle your way out of a supply chain that makes too much to begin with.</p>
-  </div>
-
-  <!-- References -->
-  <div class="refs">
-    <span class="refs-label">References</span>
-    <ol class="refs-list">
-      <li>Earth.org — "10 Concerning Fast Fashion Waste Statistics" (2023). <a href="https://earth.org/statistics-about-fast-fashion-waste/" target="_blank" rel="noopener">earth.org</a></li>
-      <li>UNEP — UN Alliance for Sustainable Fashion. <a href="https://www.unep.org/news-and-stories/story/un-alliance-sustainable-fashion-addresses-toll-fast-fashion" target="_blank" rel="noopener">unep.org</a></li>
-      <li>Ellen MacArthur Foundation — "A New Textiles Economy" (2017). <a href="https://ellenmacarthurfoundation.org/a-new-textiles-economy" target="_blank" rel="noopener">ellenmacarthurfoundation.org</a></li>
-      <li>Global Fashion Agenda — Pulse of the Fashion Industry (2017). <a href="https://globalfashionagenda.org" target="_blank" rel="noopener">globalfashionagenda.org</a></li>
-      <li>US EPA — Textiles: Material-Specific Data. <a href="https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/textiles-material-specific-data" target="_blank" rel="noopener">epa.gov</a></li>
-      <li>Quantis — "Measuring Fashion: Environmental Impact Report" (2018). <a href="https://quantis.com/report/measuring-fashion-report/" target="_blank" rel="noopener">quantis.com</a></li>
-      <li>WRAP UK — Sustainable Clothing Report. <a href="https://www.wrap.org.uk/taking-action/textiles" target="_blank" rel="noopener">wrap.org.uk</a></li>
-    </ol>
-  </div>
-
+<div class="hero">
+  <h1 class="hero-h1">Scale without<br>the batch.</h1>
+  <p class="hero-sub">Building robots that sew, so every garment gets made only when someone asks for it, and as efficiently as in bulk.</p>
 </div>
-</div><!-- /tab-planet -->
 
+<div class="body">
+  <div class="body-text">
+    <p>We are building robotic cells, perception systems and automation software that make one-off production economically viable at scale. Every product made to order, at the cost of mass production.</p>
+    <p>Apparel is where we start. It is one of the most labour-intensive, overproduced industries in the world, and one of the hardest to automate. Solve it here, and you can solve it anywhere.</p>
+  </div>
+</div>
 
-<!-- ══════════════════════════
-     IMPACT TAB
-══════════════════════════ -->
-<div id="tab-impact" class="tab-panel">
-<div class="impact-tab">
-
-  <span class="sec-label">The economics</span>
-  <h2 class="sec-title">What overproduction<br>costs your brand.</h2>
-  <p class="sec-sub">Every garment made before an order exists is a bet. Adjust the sliders to see what that bet costs annually — and what eliminating it recovers.</p>
-
-  <div class="eco-grid">
-    <!-- Inputs -->
-    <div>
-      <div class="calc-row">
-        <div class="calc-label-row">
-          <span class="calc-label-text">Annual production</span>
-          <span class="calc-label-val" id="c-units-val">50,000 units</span>
-        </div>
-        <input type="range" id="c-units" min="5000" max="500000" step="5000" value="50000">
-        <span class="calc-sublabel">Total garments produced per year across all styles</span>
-      </div>
-      <div class="calc-row">
-        <div class="calc-label-row">
-          <span class="calc-label-text">Sell-through at full price</span>
-          <span class="calc-label-val" id="c-st-val">72%</span>
-        </div>
-        <input type="range" id="c-st" min="40" max="95" step="1" value="72">
-        <span class="calc-sublabel">Industry average is 60–75%. Luxury brands often run lower.</span>
-      </div>
-      <div class="calc-row">
-        <div class="calc-label-row">
-          <span class="calc-label-text">Manufacturing cost per unit</span>
-          <span class="calc-label-val" id="c-cost-val">$28</span>
-        </div>
-        <input type="range" id="c-cost" min="5" max="200" step="5" value="28">
-        <span class="calc-sublabel">Cost of goods sold (COGS) per garment, excluding logistics</span>
-      </div>
-      <div class="calc-row">
-        <div class="calc-label-row">
-          <span class="calc-label-text">Average retail price</span>
-          <span class="calc-label-val" id="c-price-val">$90</span>
-        </div>
-        <input type="range" id="c-price" min="20" max="600" step="10" value="90">
-        <span class="calc-sublabel">Your average selling price per garment at full retail</span>
-      </div>
-      <div class="calc-row">
-        <div class="calc-label-row">
-          <span class="calc-label-text">Markdown depth on clearance</span>
-          <span class="calc-label-val" id="c-disc-val">55% off</span>
-        </div>
-        <input type="range" id="c-disc" min="20" max="80" step="5" value="55">
-        <span class="calc-sublabel">Average discount applied to move unsold stock. Industry average is 40–60% off.</span>
-      </div>
-      <p style="font-size:11px;color:#ccc;line-height:1.6;margin-top:8px">Defaults are typical industry estimates. Numbers are directional, not accounting-grade. Assumes 65% of unsold units are marked down, 35% written off or destroyed.</p>
-    </div>
-
-    <!-- Output -->
-    <div class="calc-output">
-      <div class="output-panel">
-        <span class="output-title">Annual waste — your brand</span>
-        <div class="output-main">
-          <div class="output-figure" id="o-total">$0</div>
-          <div class="output-main-label">total annual cost of unsold inventory</div>
-        </div>
-        <div class="output-breakdown">
-          <div class="output-line">
-            <span class="output-line-label">Unsold units</span>
-            <span class="output-line-val" id="o-unsold">—</span>
-          </div>
-          <div class="output-line">
-            <span class="output-line-label">Revenue lost to markdowns</span>
-            <span class="output-line-val red" id="o-revlost">—</span>
-          </div>
-          <div class="output-line">
-            <span class="output-line-label">Manufacturing cost written off</span>
-            <span class="output-line-val red" id="o-sunk">—</span>
-          </div>
-          <div class="output-line">
-            <span class="output-line-label">Storage &amp; logistics (est.)</span>
-            <span class="output-line-val red" id="o-storage">—</span>
-          </div>
-          <div class="output-line">
-            <span class="output-line-label">Fabric discarded</span>
-            <span class="output-line-val" id="o-fabric">—</span>
-          </div>
-        </div>
-        <div class="output-mto-band">
-          <span class="output-mto-label">With made-to-order production</span>
-          <div class="output-mto-fig" id="o-mto">$0</div>
-          <div class="output-mto-sub">recovered annually — no deadstock, no markdowns, no written-off COGS</div>
-        </div>
-        <a href="mailto:hello@svabotix.com?subject=Pilot%20inquiry" class="output-cta">Talk to us about a pilot →</a>
-      </div>
+<div class="proto">
+  <div class="proto-frame">
+    <div class="proto-inner">
+      <span class="proto-tag">Prototype in development</span>
+      <span class="proto-line">Footage coming soon</span>
     </div>
   </div>
-
+  <p class="proto-caption">First-generation robotic cell handling woven fabric — targeting placement accuracy on deformable materials at single-unit production speed.</p>
 </div>
-</div><!-- /tab-impact -->
 
+<div class="cta-band">
+  <div>
+    <span class="cta-eyebrow">Apparel brands &amp; manufacturers</span>
+    <span class="cta-desc">Interested in early pilot access? We want to hear from you.</span>
+    <a href="mailto:hello@svabotix.com?subject=Pilot%20inquiry" class="cta-link">hello@svabotix.com</a>
+  </div>
+  <div>
+    <span class="cta-eyebrow">Investors &amp; engineers</span>
+    <span class="cta-desc">We are raising our pre-seed. If you build or back hard things, reach out.</span>
+    <a href="mailto:hello@svabotix.com?subject=Investor%20inquiry" class="cta-link">hello@svabotix.com</a>
+  </div>
+</div>
 
-<!-- ══════════ SHARED FOOTER ══════════ -->
+<div class="founders">
+  <div class="founder-row">
+    <div>
+      <span class="founder-name">Shivangi Singh</span>
+      <span class="founder-role">Founder &amp; CEO</span>
+      <span class="founder-bio">Robotics engineer. 5 years building deep tech from scratch — hyperloop, drones. Now building the robots that sew.</span>
+    </div>
+    <a href="https://www.linkedin.com/in/shivangi-singh-7b7a2a200/" class="founder-li" target="_blank" rel="noopener">LinkedIn →</a>
+  </div>
+</div>
+
 <footer>
   <div class="foot-left">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="178 178 220 220" height="16" aria-label="Svabotix" style="display:block"><path d="M361.63 192.67 L360.98 192.04 L360.33 191.43 L359.67 190.83 L359.00 190.26 L358.32 189.71 L357.63 189.18 L356.93 188.67 L356.23 188.18 L355.52 187.71 L354.80 187.25 L354.07 186.82 L353.33 186.41 L352.58 186.02 L351.83 185.65 L351.07 185.30 L350.30 184.97 L349.52 184.66 L348.73 184.37 L347.94 184.09 L347.13 183.84 L346.32 183.61 L345.50 183.40 L344.67 183.21 L343.83 183.04 L342.99 182.89 L342.14 182.76 L341.27 182.65 L340.40 182.56 L339.53 182.49 L338.64 182.44 L337.74 182.41 L336.84 182.40 L239.16 182.40 L238.26 182.41 L237.36 182.44 L236.47 182.49 L235.60 182.56 L234.73 182.65 L233.86 182.76 L233.01 182.89 L232.17 183.04 L231.33 183.21 L230.50 183.40 L229.68 183.61 L228.87 183.84 L228.06 184.09 L227.27 184.37 L226.48 184.66 L225.70 184.97 L224.93 185.30 L224.17 185.65 L223.42 186.02 L222.67 186.41 L221.93 186.82 L221.20 187.25 L220.48 187.71 L219.77 188.18 L219.07 188.67 L218.37 189.18 L217.68 189.71 L217.00 190.26 L216.33 190.83 L215.67 191.43 L215.02 192.04 L214.37 192.67 L192.67 214.37 L192.04 215.02 L191.43 215.67 L190.83 216.33 L190.26 217.00 L189.71 217.68 L189.18 218.37 L188.67 219.07 L188.18 219.77 L187.71 220.48 L187.25 221.20 L186.82 221.93 L186.41 222.67 L186.02 223.42 L185.65 224.17 L185.30 224.93 L184.97 225.70 L184.66 226.48 L184.37 227.27 L184.09 228.06 L183.84 228.87 L183.61 229.68 L183.40 230.50 L183.21 231.33 L183.04 232.17 L182.89 233.01 L182.76 233.86 L182.65 234.73 L182.56 235.60 L182.49 236.47 L182.44 237.36 L182.41 238.26 L182.40 239.16 L182.40 333.26 L302.87 333.26 L315.15 320.98 L315.15 315.37 L302.87 303.09 L260.63 303.09 L230.67 273.13 L230.67 242.52 L260.63 212.56 L381.52 212.56 Z M214.37 383.33 L215.02 383.96 L215.67 384.57 L216.33 385.17 L217.00 385.74 L217.68 386.29 L218.37 386.82 L219.07 387.33 L219.77 387.82 L220.48 388.29 L221.20 388.75 L221.93 389.18 L222.67 389.59 L223.42 389.98 L224.17 390.35 L224.93 390.70 L225.70 391.03 L226.48 391.34 L227.27 391.63 L228.06 391.91 L228.87 392.16 L229.68 392.39 L230.50 392.60 L231.33 392.79 L232.17 392.96 L233.01 393.11 L233.86 393.24 L234.73 393.35 L235.60 393.44 L236.47 393.51 L237.36 393.56 L238.26 393.59 L239.16 393.60 L336.84 393.60 L337.74 393.59 L338.64 393.56 L339.53 393.51 L340.40 393.44 L341.27 393.35 L342.14 393.24 L342.99 393.11 L343.83 392.96 L344.67 392.79 L345.50 392.60 L346.32 392.39 L347.13 392.16 L347.94 391.91 L348.73 391.63 L349.52 391.34 L350.30 391.03 L351.07 390.70 L351.83 390.35 L352.58 389.98 L353.33 389.59 L354.07 389.18 L354.80 388.75 L355.52 388.29 L356.23 387.82 L356.93 387.33 L357.63 386.82 L358.32 386.29 L359.00 385.74 L359.67 385.17 L360.33 384.57 L360.98 383.96 L361.63 383.33 L383.33 361.63 L383.96 360.98 L384.57 360.33 L385.17 359.67 L385.74 359.00 L386.29 358.32 L386.82 357.63 L387.33 356.93 L387.82 356.23 L388.29 355.52 L388.75 354.80 L389.18 354.07 L389.59 353.33 L389.98 352.58 L390.35 351.83 L390.70 351.07 L391.03 350.30 L391.34 349.52 L391.63 348.73 L391.91 347.94 L392.16 347.13 L392.39 346.32 L392.60 345.50 L392.79 344.67 L392.96 343.83 L393.11 342.99 L393.24 342.14 L393.35 341.27 L393.44 340.40 L393.51 339.53 L393.56 338.64 L393.59 337.74 L393.60 336.84 L393.60 242.74 L273.13 242.74 L260.85 255.02 L260.85 260.63 L273.13 272.91 L315.37 272.91 L345.33 302.87 L345.33 333.48 L315.37 363.44 L194.48 363.44 Z" fill="#aaa"/></svg>
@@ -613,185 +207,6 @@ footer{
   </div>
   <span class="foot-copy">&copy; 2026 Svabotix</span>
 </footer>
-
-
-<script>
-// =============================================
-// TAB SWITCHING
-// =============================================
-var currentTab = 'home';
-
-function switchTab(name, clickedEl) {
-  if (name === currentTab) return;
-
-  // hide all panels, deactivate all tabs
-  document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active') });
-  document.querySelectorAll('.nav-tab').forEach(function(t){ t.classList.remove('active') });
-
-  // show target
-  document.getElementById('tab-' + name).classList.add('active');
-  if (clickedEl) {
-    clickedEl.classList.add('active');
-  } else {
-    var el = document.querySelector('[data-tab="' + name + '"]');
-    if (el) el.classList.add('active');
-  }
-
-  // scroll to top
-  window.scrollTo(0, 0);
-  currentTab = name;
-
-  // trigger animations when switching to planet tab
-  if (name === 'planet') {
-    setTimeout(function(){
-      animateChart();
-      animateCounters();
-    }, 80);
-  }
-}
-
-// Nav border on scroll
-window.addEventListener('scroll', function(){
-  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 10);
-}, {passive: true});
-
-// =============================================
-// WASTE CHART
-// =============================================
-var wasteData = [
-  {year:'2015', mt:65, est:false},
-  {year:'2016', mt:70, est:false},
-  {year:'2017', mt:75, est:false},
-  {year:'2018', mt:82, est:false},
-  {year:'2019', mt:87, est:false},
-  {year:'2020', mt:83, est:false},
-  {year:'2021', mt:91, est:false},
-  {year:'2022', mt:97, est:false},
-  {year:'2023', mt:102, est:true},
-  {year:'2024', mt:107, est:true}
-];
-
-(function buildChart(){
-  var wrap = document.getElementById('wasteChart');
-  if (!wrap) return;
-  var maxMt = Math.max.apply(null, wasteData.map(function(d){ return d.mt }));
-  var chartH = 162;
-  wasteData.forEach(function(d){
-    var col = document.createElement('div');
-    col.className = 'chart-bar-col';
-    var h = Math.round((d.mt / maxMt) * chartH);
-    col.innerHTML =
-      '<span class="chart-val">' + d.mt + 'M</span>' +
-      '<div class="chart-bar' + (d.est ? ' projected' : '') + '" style="height:' + h + 'px"></div>' +
-      '<span class="chart-bar-label">' + d.year + '</span>';
-    wrap.appendChild(col);
-  });
-})();
-
-var chartAnimated = false;
-var kpiAnimated = false;
-
-function animateChart() {
-  if (chartAnimated) return;
-  chartAnimated = true;
-  var bars = document.querySelectorAll('.chart-bar');
-  var vals = document.querySelectorAll('.chart-val');
-  bars.forEach(function(bar, i){
-    setTimeout(function(){
-      bar.classList.add('animated');
-      bar.style.transform = 'scaleY(1)';
-      if (vals[i]) setTimeout(function(){ vals[i].classList.add('visible') }, 400);
-    }, i * 70);
-  });
-}
-
-function animateCounters() {
-  if (kpiAnimated) return;
-  kpiAnimated = true;
-  document.querySelectorAll('.kpi-num').forEach(function(el){
-    var target = parseInt(el.dataset.target, 10);
-    var start = performance.now();
-    var dur = 1200;
-    (function step(now){
-      var p = Math.min((now - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased).toLocaleString();
-      if (p < 1) requestAnimationFrame(step);
-    })(start);
-  });
-}
-
-// Also observe for cases where user scrolls down in planet tab
-var io = new IntersectionObserver(function(entries){
-  entries.forEach(function(e){
-    if (!e.isIntersecting) return;
-    if (e.target.id === 'chartWrap') animateChart();
-    if (e.target.id === 'kpiRow') animateCounters();
-  });
-}, {threshold: 0.25});
-
-var cw = document.getElementById('chartWrap');
-var kr = document.getElementById('kpiRow');
-if (cw) io.observe(cw);
-if (kr) io.observe(kr);
-
-// =============================================
-// ECONOMIC CALCULATOR
-// =============================================
-function fmt(n) {
-  if (n >= 1e9) return '$' + (n/1e9).toFixed(1) + 'B';
-  if (n >= 1e6) return '$' + (n/1e6).toFixed(1) + 'M';
-  if (n >= 1e3) return '$' + Math.round(n/1000) + 'K';
-  return '$' + Math.round(n).toLocaleString();
-}
-function fmtU(n) {
-  if (n >= 1e6) return (n/1e6).toFixed(1) + 'M units';
-  if (n >= 1e3) return Math.round(n/1000) + 'K units';
-  return n + ' units';
-}
-
-function calcWaste() {
-  var units   = parseInt(document.getElementById('c-units').value, 10);
-  var stPct   = parseInt(document.getElementById('c-st').value, 10);
-  var cost    = parseInt(document.getElementById('c-cost').value, 10);
-  var price   = parseInt(document.getElementById('c-price').value, 10);
-  var discPct = parseInt(document.getElementById('c-disc').value, 10);
-
-  document.getElementById('c-units-val').textContent = units >= 1000
-    ? (units/1000).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',') + ',000 units' : units + ' units';
-  document.getElementById('c-st-val').textContent = stPct + '%';
-  document.getElementById('c-cost-val').textContent = '$' + cost;
-  document.getElementById('c-price-val').textContent = '$' + price;
-  document.getElementById('c-disc-val').textContent = discPct + '% off';
-
-  var st = stPct / 100;
-  var disc = discPct / 100;
-  var unsold    = Math.round(units * (1 - st));
-  var clearance = Math.round(unsold * 0.65);
-  var discarded = unsold - clearance;
-  var revFull   = units * price;
-  var revActual = Math.round(units * st * price) + Math.round(clearance * price * (1 - disc));
-  var revLost   = revFull - revActual;
-  var sunkMfg   = discarded * cost;
-  var storage   = Math.round(unsold * 3.0 * 6);
-  var total     = revLost + sunkMfg + storage;
-  var fabricKg  = Math.round(discarded * 0.85);
-
-  document.getElementById('o-total').textContent   = fmt(total);
-  document.getElementById('o-unsold').textContent  = fmtU(unsold);
-  document.getElementById('o-revlost').textContent = fmt(revLost);
-  document.getElementById('o-sunk').textContent    = fmt(sunkMfg);
-  document.getElementById('o-storage').textContent = fmt(storage);
-  document.getElementById('o-fabric').textContent  = fabricKg.toLocaleString() + ' kg';
-  document.getElementById('o-mto').textContent     = fmt(total);
-}
-
-['c-units','c-st','c-cost','c-price','c-disc'].forEach(function(id){
-  var el = document.getElementById(id);
-  if (el) el.addEventListener('input', calcWaste);
-});
-calcWaste();
-</script>
 
 </body>
 </html>
